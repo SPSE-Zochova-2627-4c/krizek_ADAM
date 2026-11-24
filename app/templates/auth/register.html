@@ -1,0 +1,40 @@
+{% extends "auth/layout.html" %}
+{% block title %}Sign up · ADAM{% endblock %}
+
+{% block content %}
+<h1>Register in your organiser</h1>
+
+<!-- novalidate: chyby kontroluje server (forms.py), nie prehliadač, aby vyzerali všade rovnako -->
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}  {# skrytý CSRF token, bez neho Flask-WTF formulár neprijme #}
+
+    <div class="mb-3">
+    {{ form.nick.label(class="form-label") }}
+    {{ form.nick(class="form-control" + (" is-invalid" if form.nick.errors else "")) }}
+    {% for error in form.nick.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+  </div>
+
+
+  <div class="mb-3">
+    {{ form.email.label(class="form-label") }}
+    {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), autocomplete="email", autofocus=true) }}
+    {% for error in form.email.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="mb-3">
+    {{ form.password.label(class="form-label") }}
+    {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), autocomplete="new-password") }}
+    {% for error in form.password.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="mb-3">
+    {{ form.password2.label(class="form-label") }}
+    {{ form.password2(class="form-control" + (" is-invalid" if form.password2.errors else ""), autocomplete="new-password") }}
+    {% for error in form.password2.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+  </div>
+
+  {{ form.submit(class="btn btn-primary w-100") }}
+</form>
+
+<p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "auth/layout.html" %}
+{% block title %}Log in · ADAM{% endblock %}
+
+{% block content %}
+<h1>Log in to your organiser</h1>
+
+<!-- novalidate: chyby kontroluje server (forms.py), nie prehliadač, aby vyzerali všade rovnako -->
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}  {# skrytý CSRF token, bez neho Flask-WTF formulár neprijme #}
+
+  <div class="mb-3">
+    {{ form.email.label(class="form-label") }}
+    {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), autocomplete="email", autofocus=true) }}
+    {% for error in form.email.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="mb-3">
+    {{ form.password.label(class="form-label") }}
+    {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), autocomplete="current-password") }}
+    {% for error in form.password.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="form-check mb-4">
+    {{ form.remember(class="form-check-input") }}
+    {{ form.remember.label(class="form-check-label") }}
+  </div>
+
+  {{ form.submit(class="btn btn-primary w-100") }}
+</form>
+
+<p class="auth-switch">New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+{% endblock %}

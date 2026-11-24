@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · ADAM{% endblock %}
+
+{% block content %}
+
+<!-- pozdrav: iba text, bez veľkého banneru -->
+<section class="greeting">
+  <p class="date">{{ today.strftime('%A, %d %B %Y') }}</p>
+  <h1>Good morning, {{ nick }}</h1>
+  <p class="summary">
+    {{ lessons|length }} lessons today
+    {% if overdue_count %}· <span class="text-overdue">{{ overdue_count }} overdue</span>{% endif %}
+  </p>
+</section>
+
+<!-- jeden spoločný panel so 4 sekciami vedľa seba (na PC), oddelenými tenkou čiarou -->
+<div class="dash-grid">
+    <section class="dash-section">
+      <header class="card-head">
+        <h2>Today's timetable</h2>
+        <a href="#">Full week →</a>
+      </header>
+      <div class="card-body-scroll">
+      {% for lesson in lessons %}
+        <div class="row-item">
+          <span class="time">{{ lesson.start_time.strftime('%H:%M') }}</span>
+          <span class="dot" style="background: {{ lesson.color }}"></span>
+          <span class="flex-grow-1">{{ lesson.subject }}</span>
+          <span class="muted">{{ lesson.room }}</span>
+        </div>
+      {% else %}
+        <p class="muted mb-0">No lessons today.</p>
+      {% endfor %}
+      </div>
+    </section>
+    <section class="dash-section">
+      <header class="card-head">
+        <h2>Tasks</h2>
+        <a href="#">All tasks →</a>
+      </header>
+      <div class="card-body-scroll">
+      {% for task in tasks %}
+        <div class="row-item {{ 'overdue' if task.days_late > 0 }}">
+          <input class="form-check-input m-0" type="checkbox" aria-label="Mark as done">
+          <span class="flex-grow-1">
+            {{ task.title }}
+            <small class="d-block muted">
+              <span class="dot dot-sm" style="background: {{ task.color }}"></span>{{ task.subject }}
+            </small>
+          </span>
+          <span class="due">
+            {% if task.days_late > 0 %}{{ task.days_late }} days late{% else %}{{ task.due_date.strftime('%a') }}{% endif %}
+          </span>
+        </div>
+      {% else %}
+        <p class="muted mb-0">All done 🎉</p>
+      {% endfor %}
+      </div>
+    </section>
+    <section class="dash-section">
+      <header class="card-head">
+        <h2>Upcoming events</h2>
+        <a href="#">Calendar →</a>
+      </header>
+      <div class="card-body-scroll">
+      {% for event in events %}
+        <div class="row-item">
+          <span class="time">{{ event.start.strftime('%d %b') }}</span>
+          <span class="flex-grow-1">
+            {{ event.title }}
+            <small class="d-block muted">{{ event.detail }}</small>
+          </span>
+        </div>
+      {% else %}
+        <p class="muted mb-0">Nothing planned.</p>
+      {% endfor %}
+      </div>
+    </section>
+    <section class="dash-section">
+      <header class="card-head">
+        <h2>Grades</h2>
+        <a href="#">Details →</a>
+      </header>
+      <div class="card-body-scroll">
+      {% for g in grades %}
+        <div class="row-item">
+          <span class="dot" style="background: {{ g.color }}"></span>
+          <span class="flex-grow-1">{{ g.subject }}</span>
+          <span class="avg {{ g.average|grade_class }}">{{ '%.1f'|format(g.average) }}</span>
+        </div>
+      {% else %}
+        <p class="muted mb-0">No grades yet.</p>
+      {% endfor %}
+      </div>
+    </section>
+
+</div>
+
+{% endblock %}
