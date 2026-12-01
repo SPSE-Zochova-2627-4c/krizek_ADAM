@@ -1,0 +1,14 @@
+[0] Config.pm:329> INFO - This is Biber 2.22
+[0] Config.pm:332> INFO - Logfile is 'maturitna-praca.blg'
+[215] biber-MSWIN64:342> INFO - === 
+[260] Biber.pm:421> INFO - Reading 'maturitna-praca.bcf'
+[379] Biber.pm:1002> INFO - Found 31 citekeys in bib section 0
+[400] Biber.pm:4487> INFO - Processing section 0
+[412] Biber.pm:4680> INFO - Looking for bibtex file 'zdroje.bib' for section 0
+[487] bibtex.pm:1713> INFO - LaTeX decoding ...
+[530] bibtex.pm:1519> INFO - Found BibTeX data source 'zdroje.bib'
+[758] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
+[760] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[760] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'sk-SK'
+[791] bbl.pm:676> INFO - Writing 'maturitna-praca.bbl' with encoding 'UTF-8'
+[807] bbl.pm:779> INFO - Output to maturitna-praca.bbl

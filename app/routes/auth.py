@@ -41,9 +41,9 @@ def register():
             db.session.commit()
 
             login_user(user)  # po registrácii je používateľ rovno prihlásený
-            flash("Welcome to ADAM!", "success")
-            # TODO (F26): po registrácii poslať na import rozvrhu z EduPage, keď bude hotový
-            return redirect(url_for("dashboard.index"))
+            flash("Welcome to ADAM! Start by importing your timetable.", "success")
+            # po registrácii ide používateľ rovno na povinný import rozvrhu (F26)
+            return redirect(url_for("subjects.timetable_import"))
 
     return render_template("auth/register.html", form=form)
 

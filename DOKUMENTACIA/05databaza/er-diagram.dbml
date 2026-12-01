@@ -29,7 +29,7 @@ Table timetable_entries {
   id integer [pk]
   subject_id integer [not null, ref: > subjects.id]
   weekday integer [not null, note: '0 = pondelok ... 4 = piatok']
-  lesson_number integer [not null]
+  lesson_number integer 
   start_time time [not null]
   end_time time [not null]
   room varchar

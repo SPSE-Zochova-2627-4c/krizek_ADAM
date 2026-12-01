@@ -1,0 +1,383 @@
+PWD c:\ADAM-PCOZ\krizek_ADAM\DOKUMENTACIA
+INPUT C:\Users\adamk\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
+INPUT c:\ADAM-PCOZ\krizek_ADAM\DOKUMENTACIA\maturitna-praca.tex
+OUTPUT maturitna-praca.log
+INPUT C:\Program Files\MiKTeX\tex\latex\base\report.cls
+INPUT C:\Program Files\MiKTeX\tex\latex\base\report.cls
+INPUT C:\Program Files\MiKTeX\tex\latex\base\size12.clo
+INPUT C:\Program Files\MiKTeX\tex\latex\base\size12.clo
+INPUT C:\Program Files\MiKTeX\tex\latex\base\size12.clo
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmr12.tfm
+INPUT C:\Program Files\MiKTeX\tex\latex\base\fontenc.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\base\fontenc.sty
+INPUT C:\Program Files\MiKTeX\fonts\tfm\jknappen\ec\ecrm1200.tfm
+INPUT C:\Program Files\MiKTeX\tex\latex\base\inputenc.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\base\inputenc.sty
+INPUT C:\Program Files\MiKTeX\tex\generic\babel\babel.sty
+INPUT C:\Program Files\MiKTeX\tex\generic\babel\babel.sty
+INPUT C:\Program Files\MiKTeX\tex\generic\babel\txtbabel.def
+INPUT C:\Program Files\MiKTeX\tex\latex\arabi\bblopts.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\arabi\bblopts.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\arabi\bblopts.cfg
+INPUT C:\Program Files\MiKTeX\tex\generic\babel\locale\sk\babel-slovak.tex
+INPUT C:\Program Files\MiKTeX\tex\generic\babel\locale\sk\babel-slovak.tex
+INPUT C:\Program Files\MiKTeX\tex\generic\babel\locale\sk\babel-slovak.tex
+INPUT C:\Program Files\MiKTeX\tex\generic\babel\locale\sk\babel-sk.ini
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\babel-slovak\slovak.ldf
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\babel-slovak\slovak.ldf
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\babel-slovak\slovak.ldf
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\newtxtext.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\newtxtext.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\xpatch\xpatch.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\xpatch\xpatch.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\l3kernel\expl3.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\l3kernel\expl3.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\l3kernel\l3backend-pdftex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\l3kernel\l3backend-pdftex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\l3packages\xparse\xparse.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\l3packages\xparse\xparse.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\etoolbox\etoolbox.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\etoolbox\etoolbox.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\xcolor\xcolor.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\xcolor\xcolor.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics-cfg\color.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics-cfg\color.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics-cfg\color.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics-def\pdftex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics-def\pdftex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics-def\pdftex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\mathcolor.ltx
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\mathcolor.ltx
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\mathcolor.ltx
+INPUT C:\Program Files\MiKTeX\tex\generic\iftex\iftex.sty
+INPUT C:\Program Files\MiKTeX\tex\generic\iftex\iftex.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\xkeyval\xkeyval.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\xkeyval\xkeyval.sty
+INPUT C:\Program Files\MiKTeX\tex\generic\xkeyval\xkeyval.tex
+INPUT C:\Program Files\MiKTeX\tex\generic\xkeyval\xkvutils.tex
+INPUT C:\Program Files\MiKTeX\tex\generic\xkeyval\keyval.tex
+INPUT C:\Program Files\MiKTeX\tex\latex\base\textcomp.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\base\textcomp.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\xstring\xstring.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\xstring\xstring.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\xstring\xstring.tex
+INPUT C:\Program Files\MiKTeX\tex\latex\base\ifthen.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\base\ifthen.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\carlisle\scalefnt.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\carlisle\scalefnt.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\mweights\mweights.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\binhex\binhex.tex
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\binhex\binhex.tex
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\binhex\binhex.tex
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\binhex\binhex.tex
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\binhex\binhex.tex
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\fontaxes\fontaxes.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\fontaxes\fontaxes.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\figureversions\figureversions.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\figureversions\figureversions.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\newtxmath.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\newtxmath.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsmath.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsmath.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsopn.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amstext.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amstext.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsgen.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsgen.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsbsy.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsbsy.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsopn.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\oberdiek\centernot.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\oberdiek\centernot.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\binhex\binhex.tex
+INPUT C:\Program Files\MiKTeX\tex\latex\tools\indentfirst.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\tools\indentfirst.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\geometry\geometry.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\geometry\geometry.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\keyval.sty
+INPUT C:\Program Files\MiKTeX\tex\generic\iftex\ifvtex.sty
+INPUT C:\Program Files\MiKTeX\tex\generic\iftex\ifvtex.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\geometry\geometry.cfg
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\geometry\geometry.cfg
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\geometry\geometry.cfg
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\setspace\setspace.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\setspace\setspace.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\graphicx.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\graphicx.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\graphics.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\graphics.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\trig.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\trig.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics-cfg\graphics.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics-cfg\graphics.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics-cfg\graphics.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\tools\array.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\tools\array.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\tools\tabularx.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\tools\tabularx.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\booktabs\booktabs.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\booktabs\booktabs.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\lastpage\lastpage.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\lastpage\lastpage.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\lastpage\lastpage2e.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\lastpage\lastpage2e.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\lastpage\lastpagemodern.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\lastpage\lastpagemodern.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\totalcount\totalcount.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\totalcount\totalcount.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\pdfpages\pdfpages.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\pdfpages\pdfpages.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\tools\calc.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\tools\calc.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\eso-pic\eso-pic.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\eso-pic\eso-pic.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\pdfpages\pppdftex.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\pdfpages\pppdftex.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\pdfpages\pppdftex.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\titlesec\titlesec.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\titlesec\titlesec.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\caption\caption.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\caption\caption.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\caption\caption3.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\caption\caption3.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\tocloft\tocloft.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\tocloft\tocloft.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\fancyhdr\fancyhdr.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\fancyhdr\fancyhdr.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\csquotes\csquotes.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\csquotes\csquotes.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\csquotes\csquotes.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\csquotes\csquotes.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\csquotes\csquotes.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\csquotes\csquotes.cfg
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\csquotes\csquotes.cfg
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\csquotes\csquotes.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\biblatex.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\biblatex.sty
+INPUT C:\Program Files\MiKTeX\tex\generic\pdftexcmds\pdftexcmds.sty
+INPUT C:\Program Files\MiKTeX\tex\generic\pdftexcmds\pdftexcmds.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\infwarerr\infwarerr.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\infwarerr\infwarerr.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\ltxcmds\ltxcmds.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\ltxcmds\ltxcmds.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\kvoptions\kvoptions.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\kvoptions\kvoptions.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\kvsetkeys\kvsetkeys.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\kvsetkeys\kvsetkeys.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\logreq\logreq.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\logreq\logreq.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\logreq\logreq.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\logreq\logreq.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\logreq\logreq.def
+INPUT C:\Program Files\MiKTeX\tex\latex\url\url.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\url\url.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\blx-dm.def
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\blx-dm.def
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\blx-dm.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-numeric.dbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-numeric.dbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-numeric.dbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\blx-compat.def
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\blx-compat.def
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\blx-compat.def
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\biblatex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\biblatex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\biblatex.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-numeric.bbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-numeric.bbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-numeric.bbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso.bbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso.bbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso.bbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-numeric.cbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-numeric.cbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-numeric.cbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\cbx\numeric.cbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\cbx\numeric.cbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\cbx\numeric.cbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-fullcite.cbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-fullcite.cbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\iso-fullcite.cbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\biblatex.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\biblatex.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\biblatex.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\blx-case-expl3.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\blx-case-expl3.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\hyperref.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\hyperref.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\kvdefinekeys\kvdefinekeys.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\kvdefinekeys\kvdefinekeys.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\pdfescape\pdfescape.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\pdfescape\pdfescape.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\hycolor\hycolor.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\hycolor\hycolor.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\nameref\nameref.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\nameref\nameref.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\refcount\refcount.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\refcount\refcount.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\gettitlestring\gettitlestring.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\gettitlestring\gettitlestring.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\stringenc\stringenc.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\stringenc\stringenc.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\pd1enc.def
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\pd1enc.def
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\pd1enc.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\intcalc\intcalc.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\intcalc\intcalc.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\puenc.def
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\puenc.def
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\puenc.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\bitset\bitset.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\bitset\bitset.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\bigintcalc\bigintcalc.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\bigintcalc\bigintcalc.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\hpdftex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\hpdftex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\hpdftex.def
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\rerunfilecheck\rerunfilecheck.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\rerunfilecheck\rerunfilecheck.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\uniquecounter\uniquecounter.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\generic\uniquecounter\uniquecounter.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\t1ntxtlf.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\t1ntxtlf.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\t1ntxtlf.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntx-Regular-tlf-t1.tfm
+INPUT .\maturitna-praca.aux
+INPUT .\maturitna-praca.aux
+INPUT maturitna-praca.aux
+OUTPUT maturitna-praca.aux
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\omlntxmi.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\omlntxmi.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\omlntxmi.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxexa.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxexa.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxexa.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\lmsntxsy.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\lmsntxsy.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\lmsntxsy.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\lmxntxexx.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\lmxntxexx.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\lmxntxexx.fd
+INPUT C:\Program Files\MiKTeX\tex\context\base\mkii\supp-pdf.mkii
+INPUT C:\Program Files\MiKTeX\tex\context\base\mkii\supp-pdf.mkii
+INPUT C:\Program Files\MiKTeX\tex\context\base\mkii\supp-pdf.mkii
+INPUT C:\Program Files\MiKTeX\tex\latex\epstopdf-pkg\epstopdf-base.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\epstopdf-pkg\epstopdf-base.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\00miktex\epstopdf-sys.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\00miktex\epstopdf-sys.cfg
+INPUT C:\Program Files\MiKTeX\tex\latex\00miktex\epstopdf-sys.cfg
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\pdflscape\pdflscape.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\pdflscape\pdflscape.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\pdflscape\pdflscape-nometadata.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\pdflscape\pdflscape-nometadata.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\lscape.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\lscape.sty
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\slovak-iso.lbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\slovak-iso.lbx
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\biblatex-iso690\slovak-iso.lbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\lbx\slovak.lbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\lbx\slovak.lbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\lbx\slovak.lbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\lbx\slovak.lbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\lbx\slovak.lbx
+INPUT C:\Program Files\MiKTeX\tex\latex\biblatex\lbx\slovak.lbx
+OUTPUT maturitna-praca.bcf
+INPUT maturitna-praca.bbl
+INPUT .\maturitna-praca.bbl
+INPUT .\maturitna-praca.bbl
+INPUT .\maturitna-praca.bbl
+INPUT maturitna-praca.bbl
+INPUT .\maturitna-praca.out
+INPUT .\maturitna-praca.out
+INPUT maturitna-praca.out
+INPUT maturitna-praca.out
+OUTPUT maturitna-praca.pdf
+INPUT .\maturitna-praca.out
+INPUT .\maturitna-praca.out
+OUTPUT maturitna-praca.out
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntx-Bold-tlf-t1.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntx-Bold-tlf-t1.tfm
+INPUT .\obrazky\logo.png
+INPUT .\obrazky\logo.png
+INPUT .\obrazky\logo.png
+INPUT .\obrazky\logo.png
+INPUT .\obrazky\logo.png
+INPUT .\obrazky\logo.png
+INPUT .\obrazky\logo.png
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntx-Bold-tlf-t1.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\ot1minntx.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\ot1minntx.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\ot1minntx.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntx-Regular-tlf-ot1.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntx-Regular-tlf-ot1.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntx-Regular-tlf-ot1.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxmi.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxmi.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxmi7.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxsy.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxsy.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxsy7.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxexx.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxexx.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxexx.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxmia.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxmia.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxmia.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxmia.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxmia.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxmia.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxsym.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxsym.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxsym.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxsym.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxsym.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxsym.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxsyc.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxsyc.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\untxsyc.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxsyc.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxsyc.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxsyc.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxexa.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxexa.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntxexa.tfm
+INPUT C:\Users\adamk\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\enc\dvips\newtx\ntx-ec-tlf.enc
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntx-Bold-tlf-t1.tfm
+INPUT .\maturitna-praca.toc
+INPUT .\maturitna-praca.toc
+INPUT maturitna-praca.toc
+OUTPUT maturitna-praca.toc
+INPUT .\maturitna-praca.lof
+INPUT .\maturitna-praca.lof
+INPUT maturitna-praca.lof
+OUTPUT maturitna-praca.lof
+INPUT .\maturitna-praca.lot
+INPUT .\maturitna-praca.lot
+INPUT maturitna-praca.lot
+OUTPUT maturitna-praca.lot
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntx-Bold-tlf-t1.tfm
+INPUT .\obrazky\ER-diagram.png
+INPUT .\obrazky\ER-diagram.png
+INPUT .\obrazky\ER-diagram.png
+INPUT .\obrazky\ER-diagram.png
+INPUT .\obrazky\ER-diagram.png
+INPUT .\obrazky\ER-diagram.png
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\newtx\ntx-Italic-tlf-t1.tfm
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\t1ntxtt.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\t1ntxtt.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\tex\latex\newtx\t1ntxtt.fd
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\tfm\public\txfonts\t1xtt.tfm
+INPUT maturitna-praca.aux
+INPUT .\maturitna-praca.out
+INPUT .\maturitna-praca.out
+INPUT maturitna-praca.run.xml
+OUTPUT maturitna-praca.run.xml
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\type1\public\txfonts\t1xtt.pfb
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\type1\public\txfonts\t1xtt.pfb
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\type1\public\newtx\ztmb.pfb
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\type1\public\newtx\ztmb.pfb
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\type1\public\newtx\ztmr.pfb
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\type1\public\newtx\ztmr.pfb
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\type1\public\newtx\ztmri.pfb
+INPUT C:\Users\adamk\AppData\Roaming\MiKTeX\fonts\type1\public\newtx\ztmri.pfb

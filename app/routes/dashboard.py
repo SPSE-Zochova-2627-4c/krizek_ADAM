@@ -1,6 +1,6 @@
 from datetime import date, time
 
-from flask import Blueprint, render_template
+from flask import Blueprint, redirect, render_template, url_for
 from flask_login import current_user, login_required
 
 bp = Blueprint("dashboard", __name__)
@@ -46,6 +46,10 @@ SAMPLE_NOTIFICATIONS = [
 @bp.route("/")
 @login_required
 def index():
+    # bez rozvrhu sa na dashboard nedostane - najprv musí prejsť importom z EduPage (F26)
+    if not any(subject.timetable_entries for subject in current_user.subjects):
+        return redirect(url_for("subjects.timetable_import"))
+
     # DOČASNÉ: pevný dátum, aby ukážkové údaje vždy dávali zmysel
     today = date(2026, 11, 24)
 

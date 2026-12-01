@@ -42,13 +42,14 @@ def create_app(config_class=Config):
         db.create_all()  # vytvorí tabuľky, ktoré ešte neexistujú
 
     # pripojenie blueprintov (každý modul aplikácie má vlastný súbor v routes/)
-    from app.routes import auth, dashboard
+    from app.routes import auth, dashboard, subjects
     app.register_blueprint(auth.bp)
     app.register_blueprint(dashboard.bp)
+    app.register_blueprint(subjects.bp)
 
     @app.template_filter("grade_class")
     def grade_class(average):
         # priemer 1.0–5.0 zaokrúhli na celú známku, podľa nej sa vyberie farba (g1–g5)
         return f"g{min(5, max(1, round(average)))}"
 
-    return app
+    return app

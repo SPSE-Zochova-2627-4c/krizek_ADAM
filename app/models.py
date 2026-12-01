@@ -49,7 +49,7 @@ class TimetableEntry(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     subject_id = db.Column(db.Integer, db.ForeignKey("subjects.id", ondelete="CASCADE"), nullable=False)
     weekday = db.Column(db.Integer, nullable=False)  # 0 = pondelok ... 4 = piatok
-    lesson_number = db.Column(db.Integer, nullable=False)
+    lesson_number = db.Column(db.Integer)  # prázdne pri krúžku po vyučovaní, ktorý nemá číslo hodiny
     start_time = db.Column(db.Time, nullable=False)
     end_time = db.Column(db.Time, nullable=False)
     room = db.Column(db.String(50))

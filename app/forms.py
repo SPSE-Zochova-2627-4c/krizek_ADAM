@@ -18,3 +18,10 @@ class RegisterForm(FlaskForm):
     password = PasswordField("Password", validators=[DataRequired()])
     password2 = PasswordField("Password2", validators=[DataRequired(), EqualTo("password", message="Passwords must match")])
     submit = SubmitField("Register in")
+
+
+class TimetableImportForm(FlaskForm):
+    # odkaz na EduPage kalendár; či je to naozaj EduPage, kontroluje services/edupage.py (normalize_url)
+    # PasswordField: odkaz obsahuje tajné heslo, tak ho na obrazovke nezobrazíme celý (N11)
+    ics_url = PasswordField("EduPage calendar link", validators=[DataRequired(), Length(max=500)])
+    submit = SubmitField("Import timetable")

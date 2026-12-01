@@ -139,3 +139,9 @@ main > * { position: relative; z-index: 1; }   /* obsah nad modrým pásom */
                           --bs-btn-hover-bg: #2433C4; --bs-btn-hover-border-color: #2433C4; padding: 10px; font-weight: 600; }
 .auth-card .invalid-feedback { color: var(--overdue); }
 .auth-switch { text-align: center; margin: 20px 0 0; color: var(--muted); }
+
+/* ===== import rozvrhu z EduPage ===== */
+.import-steps { color: var(--muted); padding-left: 1.2rem; margin-bottom: 20px; }
+.import-steps li { margin-bottom: 6px; }
+.import-steps strong { color: var(--text); }
+.import-note { color: var(--muted); font-size: 0.9rem; border-left: 3px solid var(--primary-light); padding-left: 10px; }

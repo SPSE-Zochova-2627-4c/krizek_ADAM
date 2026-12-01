@@ -1,0 +1,41 @@
+{% extends "auth/layout.html" %}
+{% block title %}Import timetable · ADAM{% endblock %}
+
+{% block content %}
+<h1>{{ "Re-import your timetable" if has_timetable else "Import your timetable" }}</h1>
+
+<!-- návod, kde v EduPage nájsť odkaz (user-flows.md, tok 1) -->
+<ol class="import-steps">
+  <li>Open <strong>EduPage</strong> and go to <strong>Timetable</strong>.</li>
+  <li>Choose <strong>Export to calendar</strong> and copy the link.</li>
+  <li>Paste it below. ADAM creates your subjects, lessons, school events and assignments.</li>
+</ol>
+
+{% if has_timetable %}
+  <p class="import-note">Your timetable will be replaced. Your tasks, grades and events stay.</p>
+{% endif %}
+
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+
+  <div class="mb-3">
+    {{ form.ics_url.label(class="form-label") }}
+    {# placeholder iba ukazuje tvar odkazu, nie je to skutočný odkaz #}
+    {{ form.ics_url(class="form-control" + (" is-invalid" if form.ics_url.errors else ""),
+                    placeholder="webcal://yourschool.edupage.org/...", autocomplete="off", autofocus=true) }}
+    {% for error in form.ics_url.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+  </div>
+
+  {{ form.submit(class="btn btn-primary w-100") }}
+</form>
+
+{% if has_timetable %}
+  <p class="auth-switch"><a href="{{ url_for('dashboard.index') }}">Cancel</a></p>
+{% else %}
+  <!-- pri prvom importe sa nedá ísť inam (F26), iba sa odhlásiť -->
+  <form method="post" action="{{ url_for('auth.logout') }}" class="auth-switch">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-link p-0">Log out</button>
+  </form>
+{% endif %}
+{% endblock %}
