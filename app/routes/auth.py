@@ -34,7 +34,7 @@ def register():
             user = User(
                 email=email,
                 nick=form.nick.data.strip(),
-                # heslo nikdy neukladáme priamo, iba jeho hash so soľou (N06)
+                # heslo nikdy neukladáme priamo, iba jeho hash so saltom 
                 password_hash=generate_password_hash(form.password.data),
             )
             db.session.add(user)

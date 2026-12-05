@@ -8,7 +8,7 @@
   <p class="date">{{ today.strftime('%A, %d %B %Y') }}</p>
   <h1>Good morning, {{ nick }}</h1>
   <p class="summary">
-    {{ lessons|length }} lessons today
+    {{ lessons|length }} lessons {{ "today" if lessons_day == today else "on Monday" }}
     {% if overdue_count %}· <span class="text-overdue">{{ overdue_count }} overdue</span>{% endif %}
   </p>
 </section>
@@ -17,15 +17,15 @@
 <div class="dash-grid">
     <section class="dash-section">
       <header class="card-head">
-        <h2>Today's timetable</h2>
+        <h2>{{ "Today's timetable" if lessons_day == today else "Monday's timetable" }}</h2>
         <a href="#">Full week →</a>
       </header>
       <div class="card-body-scroll">
       {% for lesson in lessons %}
         <div class="row-item">
           <span class="time">{{ lesson.start_time.strftime('%H:%M') }}</span>
-          <span class="dot" style="background: {{ lesson.color }}"></span>
-          <span class="flex-grow-1">{{ lesson.subject }}</span>
+          <span class="dot" style="background: {{ lesson.subject.color }}"></span>
+          <span class="flex-grow-1">{{ lesson.subject.name }}</span>
           <span class="muted">{{ lesson.room }}</span>
         </div>
       {% else %}
