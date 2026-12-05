@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Timetable · ADAM{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Timetable</h1>
+  <div class="d-flex gap-3 align-items-center">
+    <a href="{{ url_for('subjects.subjects') }}">Subjects</a>
+    <a class="btn btn-outline-light btn-sm" href="{{ url_for('subjects.timetable_import') }}">Re-import from EduPage</a>
+  </div>
+</div>
+
+{% if rows %}
+  <!-- na mobile sa tabuľka posúva do strany, stránka nie -->
+  <div class="tt-wrap">
+    <table class="tt">
+      <thead>
+        <tr>
+          <th class="tt-time"></th>
+          {% for day in weekdays %}<th>{{ day }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <th class="tt-time">
+              {% if row.number is not none %}<span class="tt-num">{{ row.number }}.</span>{% endif %}
+              <span>{{ row.start.strftime('%H:%M') }}</span>
+              <small class="muted">{{ row.end.strftime('%H:%M') }}</small>
+            </th>
+            {% for lessons in row.days %}
+              <td>
+                {% for lesson in lessons %}
+                  <div class="tt-lesson" style="--subject: {{ lesson.subject.color }}" title="{{ lesson.subject.name }}">
+                    <a class="tt-subject" href="{{ url_for('tasks.index', subject=lesson.subject.id) }}">
+                      {{ lesson.subject.short_name or lesson.subject.name }}
+                    </a>
+                    <span class="tt-meta">{{ [lesson.room, lesson.teacher]|select|join(" · ") }}</span>
+                    <!-- zmazanie jednej hodiny (F29): POST s potvrdením -->
+                    <form method="post" action="{{ url_for('subjects.delete_lesson', entry_id=lesson.id) }}"
+                          onsubmit='return confirm({{ ("Remove " ~ lesson.subject.name ~ " on " ~ weekdays[lesson.weekday] ~ " from your timetable?")|tojson }});'>
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button type="submit" class="tt-del" aria-label="Remove this lesson">×</button>
+                    </form>
+                  </div>
+                {% endfor %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small mt-2">Click a subject to see its tasks. Hover a lesson and press × to remove it.</p>
+{% else %}
+  <div class="empty">
+    <p class="mb-2">Your timetable is empty.</p>
+    <a href="{{ url_for('subjects.timetable_import') }}">Import it from EduPage</a>
+  </div>
+{% endif %}
+{% endblock %}

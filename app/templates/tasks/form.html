@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit task" if task else "New task" }} · ADAM{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="page-head">
+    <h1>{{ "Edit task" if task else "New task" }}</h1>
+    <a href="{{ request.args.get('next') or url_for('tasks.index') }}">Cancel</a>
+  </div>
+
+  {% if task and task.edupage_uid %}
+    <p class="import-note">Imported from EduPage. Your changes stay, the next import only updates the title and due date.</p>
+  {% endif %}
+
+  {# makro: jedno pole formulára s popisom a chybami, aby sa ten istý kód neopakoval 6-krát #}
+  {% macro field(f, extra_class="") %}
+    <div class="mb-3 {{ extra_class }}">
+      {{ f.label(class="form-label") }}
+      {% set css = "form-select" if f.type == "SelectField" else "form-control" %}
+      {{ f(class=css + (" is-invalid" if f.errors else ""), **kwargs) }}
+      {% for error in f.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+    </div>
+  {% endmacro %}
+
+  <form method="post" novalidate class="card-form">
+    {{ form.hidden_tag() }}
+    {{ field(form.title, autofocus=not task) }}
+    <div class="row g-3">
+      {{ field(form.subject_id, "col-sm-6") }}
+      {{ field(form.type, "col-sm-6") }}
+    </div>
+    <div class="row g-3">
+      {{ field(form.due_date, "col-sm-6") }}
+      {{ field(form.reminder_days, "col-sm-6", min=0, max=30) }}
+    </div>
+    {{ field(form.description, rows=3) }}
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+
+  {% if task %}
+    <!-- zmazanie je samostatný formulár (POST) s potvrdením v prehliadači -->
+    <form method="post" action="{{ url_for('tasks.delete', task_id=task.id) }}" class="mt-3"
+          onsubmit="return confirm('Delete this task?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+      <button type="submit" class="btn btn-link text-overdue p-0">Delete task</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

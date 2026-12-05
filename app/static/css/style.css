@@ -72,11 +72,12 @@ a { color: var(--primary-light); text-decoration: none; }
 .card-head h2 { font-size: 0.8rem; font-weight: 600; margin: 0; color: var(--muted);
                 text-transform: uppercase; letter-spacing: 1px; }
 .card-head a { font-size: 0.8rem; }
-.card-body-scroll { min-height: 0; }
+.card-body-scroll { min-height: 0; overflow-x: hidden; }  /* nikdy sa neposúva do strany */
 .min-w-0 { min-width: 0; }
 
 /* rozvrh ako časová os */
-.lesson { display: flex; align-items: center; gap: 12px; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; }
+/* bez záporného okraja: ten pretŕčal zo sekcie a dashboard sa dal posúvať do strany */
+.lesson { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; }
 .lesson .time { min-width: 44px; color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .lesson .bar { width: 4px; align-self: stretch; border-radius: 2px; flex: none; }
 .lesson.past { opacity: 0.4; }
@@ -209,3 +210,32 @@ a { color: var(--primary-light); text-decoration: none; }
 .agenda-link:hover { color: var(--primary-light); }
 .agenda-item.done .check { background: var(--g1); border-color: var(--g1) !important; color: #fff; font-size: 0.7rem; }
 .agenda-item.done .agenda-link { text-decoration: line-through; color: var(--muted); }
+
+/* ===== rozvrh (tabuľka) ===== */
+.tt-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.tt { width: 100%; min-width: 640px; font-size: 0.85rem; border-collapse: collapse; table-layout: fixed; }
+.tt th, .tt td { border-bottom: 1px solid var(--line); padding: 3px 4px; vertical-align: top; }
+.tt thead th { color: var(--muted); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+               padding: 8px 6px; text-align: left; }
+.tt tbody tr:last-child th, .tt tbody tr:last-child td { border-bottom: 0; }
+.tt td + td, .tt th + td, .tt thead th + th { border-left: 1px solid var(--line); }
+.tt-time { width: 64px; font-weight: 500; font-variant-numeric: tabular-nums; font-size: 0.8rem; line-height: 1.2; }
+.tt-time span, .tt-time small { display: block; }
+.tt-num { color: var(--primary-light); font-size: 0.7rem; }
+
+.tt-lesson { --subject: var(--muted); position: relative; padding: 3px 8px; border-radius: 6px; line-height: 1.25;
+             background: color-mix(in srgb, var(--subject) 18%, transparent); border-left: 4px solid var(--subject); }
+.tt-lesson + .tt-lesson { margin-top: 3px; }
+.tt-subject { display: block; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-subject:hover { color: var(--primary-light); }
+.tt-meta { display: block; color: var(--muted); font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-lesson form { position: absolute; top: 2px; right: 4px; margin: 0; }
+.tt-del { background: none; border: 0; color: var(--muted); font-size: 1rem; line-height: 1; padding: 2px 4px; opacity: 0; }
+.tt-lesson:hover .tt-del, .tt-del:focus { opacity: 1; }
+.tt-del:hover { color: var(--overdue); }
+@media (hover: none) { .tt-del { opacity: 0.6; } }   /* na dotykovom displeji nie je "hover", tlačidlo je vidno stále */
+
+.btn-outline-light { --bs-btn-color: var(--text); --bs-btn-border-color: var(--line); --bs-btn-hover-bg: var(--surface);
+                     --bs-btn-hover-color: var(--text); --bs-btn-hover-border-color: var(--primary-light); }
+.form-control-color { height: 38px; padding: 4px; }
+.form-text.muted { color: var(--muted); }

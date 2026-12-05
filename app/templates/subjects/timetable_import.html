@@ -30,7 +30,7 @@
 </form>
 
 {% if has_timetable %}
-  <p class="auth-switch"><a href="{{ url_for('dashboard.index') }}">Cancel</a></p>
+  <p class="auth-switch"><a href="{{ url_for('subjects.timetable') }}">Cancel</a></p>
 {% else %}
   <!-- pri prvom importe sa nedá ísť inam (F26), iba sa odhlásiť -->
   <form method="post" action="{{ url_for('auth.logout') }}" class="auth-switch">

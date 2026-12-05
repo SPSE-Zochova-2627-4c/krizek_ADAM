@@ -42,7 +42,7 @@
   <section class="dash-section">
     <header class="card-head">
       <h2>{{ "Today" if is_today else lessons_day.strftime('%A') }}</h2>
-      <a href="#">Full week →</a>
+      <a href="{{ url_for('subjects.timetable') }}">Full week →</a>
     </header>
     <div class="card-body-scroll">
       {% for lesson in lessons %}

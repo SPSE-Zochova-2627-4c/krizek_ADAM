@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Subjects · ADAM{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Subjects</h1>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('subjects.add_subject') }}">+ Add subject</a>
+</div>
+
+<div class="task-group">
+  {% for s in subjects %}
+    <div class="task-row">
+      <span class="dot" style="background: {{ s.color }}"></span>
+      <a class="task-main" href="{{ url_for('subjects.edit_subject', subject_id=s.id) }}">
+        <span class="task-title">{{ s.name }}</span>
+        {% if s.short_name and s.short_name != s.name %}<small class="muted ms-2">{{ s.short_name }}</small>{% endif %}
+      </a>
+      <span class="muted small text-nowrap">
+        {{ s.timetable_entries|length }} lessons · {{ s.tasks|length }} tasks · {{ s.grades|length }} grades
+      </span>
+    </div>
+  {% else %}
+    <p class="muted my-2">No subjects yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
