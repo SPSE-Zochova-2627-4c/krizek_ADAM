@@ -1,3 +1,5 @@
+from datetime import date
+
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
@@ -42,10 +44,20 @@ def create_app(config_class=Config):
         db.create_all()  # vytvorí tabuľky, ktoré ešte neexistujú
 
     # pripojenie blueprintov (každý modul aplikácie má vlastný súbor v routes/)
-    from app.routes import auth, dashboard, subjects
+    from app.routes import auth, dashboard, subjects, tasks
     app.register_blueprint(auth.bp)
     app.register_blueprint(dashboard.bp)
     app.register_blueprint(subjects.bp)
+    app.register_blueprint(tasks.bp)
+
+    @app.context_processor
+    def inject_notifications():
+        # upozornenia pod zvončekom sú v hornej lište na každej stránke, preto ich pridáme do všetkých šablón naraz
+        from flask_login import current_user
+        from app.services.reminders import build_notifications
+        if current_user.is_authenticated:
+            return {"notifications": build_notifications(current_user, date.today())}
+        return {"notifications": []}
 
     @app.template_filter("grade_class")
     def grade_class(average):

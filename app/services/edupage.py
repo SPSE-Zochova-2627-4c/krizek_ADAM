@@ -335,8 +335,12 @@ def save_import(user, data):
                 .filter(Subject.user_id == user.id, Task.edupage_uid == task_data["edupage_uid"])
                 .first())
         if task is None:
+            # EduPage nepovie, či je úloha odovzdaná. Úlohu, ktorej termín už uplynul,
+            # preto pri prvom importe rovno označíme ako hotovú - inak by všetky staré
+            # zadania svietili na dashboarde ako "overdue".
             # "done" ani "reminder_days" pri opakovanom importe nemeníme - to si nastavil používateľ
-            task = Task(subject=subject, type="homework", edupage_uid=task_data["edupage_uid"])
+            task = Task(subject=subject, type="homework", edupage_uid=task_data["edupage_uid"],
+                        done=task_data["due_date"] < date.today())
             db.session.add(task)
             stats["tasks"] += 1
         task.title = task_data["title"][:200]

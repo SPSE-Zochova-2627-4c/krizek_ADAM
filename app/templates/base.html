@@ -9,7 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
 </head>
-<body>
+<!-- trieda "scrollable": bežná stránka sa posúva; dashboard ju prepíše, lebo na PC sa zmestí na jednu obrazovku -->
+<body class="{% block body_class %}scrollable{% endblock %}">
 
   <!-- horná lišta (na mobile sa menu presúva dole) -->
   <header class="topbar">
@@ -21,7 +22,7 @@
         <a href="{{ url_for('dashboard.index') }}" class="{{ 'active' if active == 'dashboard.index' }}">Dashboard</a>
         <!-- DOČASNÉ: odkazy doplníme, keď budú hotové stránky -->
         <a href="#">Calendar</a>
-        <a href="#">Tasks</a>
+        <a href="{{ url_for('tasks.index') }}" class="{{ 'active' if active and active.startswith('tasks.') }}">Tasks</a>
         <a href="#">Grades</a>
         <a href="#">Timetable</a>
       </nav>
@@ -78,11 +79,12 @@
   <nav class="bottom-nav d-md-none">
     <a href="{{ url_for('dashboard.index') }}" class="{{ 'active' if request.endpoint == 'dashboard.index' }}">Home</a>
     <a href="#">Calendar</a>
-    <a href="#">Tasks</a>
+    <a href="{{ url_for('tasks.index') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('tasks.') }}">Tasks</a>
     <a href="#">Grades</a>
     <a href="#">Timetable</a>
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/tasks.js') }}"></script>
 </body>
 </html>

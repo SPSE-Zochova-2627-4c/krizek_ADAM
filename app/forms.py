@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
-from wtforms import BooleanField, PasswordField, StringField, SubmitField
-from wtforms.validators import DataRequired, Email, Length, EqualTo
+from wtforms import BooleanField, DateField, IntegerField, PasswordField, SelectField, StringField, SubmitField, TextAreaField
+from wtforms.validators import DataRequired, Email, EqualTo, Length, NumberRange, Optional
 
 
 # Každý formulár je trieda. Každé pole má popis (label) a zoznam kontrol (validators).
@@ -25,3 +25,22 @@ class TimetableImportForm(FlaskForm):
     # PasswordField: odkaz obsahuje tajné heslo, tak ho na obrazovke nezobrazíme celý (N11)
     ics_url = PasswordField("EduPage calendar link", validators=[DataRequired(), Length(max=500)])
     submit = SubmitField("Import timetable")
+
+
+class TaskForm(FlaskForm):
+    title = StringField("Title", validators=[DataRequired(), Length(max=200)])
+    # zoznam predmetov sa doplní v routes/tasks.py podľa prihláseného používateľa (každý má iné predmety)
+    # coerce=int: z formulára príde text "5", do databázy chceme číslo 5 (id predmetu)
+    subject_id = SelectField("Subject", coerce=int, validators=[DataRequired()])
+    type = SelectField("Type", choices=[
+        ("homework", "Homework"),
+        ("test", "Test"),
+        ("project", "Project"),
+        ("other", "Other"),
+    ])
+    due_date = DateField("Due date", validators=[DataRequired()])
+    # o koľko dní skôr pripomenúť (R24); 0 = iba v deň termínu
+    reminder_days = IntegerField("Remind me (days before)", default=3, validators=[NumberRange(min=0, max=30)])
+    description = TextAreaField("Notes", validators=[Optional(), Length(max=2000)])
+    submit = SubmitField("Save task")
+

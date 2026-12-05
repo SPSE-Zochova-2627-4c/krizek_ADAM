@@ -44,73 +44,89 @@ a { color: var(--primary-light); text-decoration: none; }
 .notif span { color: var(--muted); }
 .notif.overdue strong { color: var(--overdue); }
 
-/* ===== pozdrav na modrom pásiku (ako v prvom návrhu, ale bez ozdôb) =====
-   Modrý pás je ::before na <main>: leží za obsahom a panel ho dole prekrýva. */
-main { position: relative; }
-main::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 260px; z-index: 0;
-               background: linear-gradient(120deg, var(--primary) 0%, var(--primary) 60%, #3A2AA8 100%); }
-main > * { position: relative; z-index: 1; }   /* obsah nad modrým pásom */
+/* ===== dashboard ===== */
 
-.greeting { margin-bottom: 1.5rem; color: #fff; }
-.greeting .date { color: rgba(255, 255, 255, 0.7); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
-.greeting h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 2px; }
-.greeting .summary { color: rgba(255, 255, 255, 0.8); margin: 0; }
-.greeting .text-overdue { color: #FFC2C2; font-weight: 600; }   /* svetlejšia červená, aby bola čitateľná na modrej */
+/* horný pruh: najbližšia hodina vľavo, čísla vpravo */
+.next-strip { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; margin-bottom: 20px; }
+.hero-lesson { --subject: var(--primary-light);
+               flex: 1 1 320px; display: flex; flex-direction: column; justify-content: center;
+               padding: 18px 24px; border-radius: 14px; background: var(--surface);
+               border: 1px solid var(--line); border-left: 6px solid var(--subject); }
+.hero-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+.hero-subject { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin: 2px 0; }
+.hero-meta { color: var(--muted); }
 
-/* panel tieň, aby bolo vidno, že leží nad modrým pásom */
-.dash-grid { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
+.stats { display: flex; gap: 12px; flex: 0 1 auto; }
+.stat { min-width: 110px; padding: 16px 20px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line);
+        display: flex; flex-direction: column; justify-content: center; }
+.stat strong { font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+.stat-overdue strong { color: var(--overdue); }
 
-/* ===== spoločný panel so sekciami ===== */
+/* spoločný panel so sekciami (na PC 3 vedľa seba) */
 .dash-grid { background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-             display: grid; grid-template-columns: 1fr; }
+             display: grid; grid-template-columns: minmax(0, 1fr); }  /* minmax(0, ...): dlhý text nesmie roztiahnuť stĺpec */
 .dash-section { display: flex; flex-direction: column; min-height: 0; padding: 18px 22px; }
-.dash-section + .dash-section { border-top: 1px solid var(--line); }   /* čiara medzi sekciami */
-.card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
+.dash-section + .dash-section { border-top: 1px solid var(--line); }
+.card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
 .card-head h2 { font-size: 0.8rem; font-weight: 600; margin: 0; color: var(--muted);
                 text-transform: uppercase; letter-spacing: 1px; }
 .card-head a { font-size: 0.8rem; }
 .card-body-scroll { min-height: 0; }
+.min-w-0 { min-width: 0; }
 
-/* jeden riadok v karte (hodina, úloha, udalosť, známka) */
-.row-item { display: flex; align-items: center; gap: 14px; padding: 9px 0; }
-.row-item + .row-item { border-top: 1px solid var(--line); }
-.row-item .time { min-width: 52px; white-space: nowrap; color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-.row-item .due { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
-.row-item.overdue, .row-item.overdue .due { color: var(--overdue); }
+/* rozvrh ako časová os */
+.lesson { display: flex; align-items: center; gap: 12px; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; }
+.lesson .time { min-width: 44px; color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.lesson .bar { width: 4px; align-self: stretch; border-radius: 2px; flex: none; }
+.lesson.past { opacity: 0.4; }
+.lesson.now { background: rgba(140, 149, 255, 0.12); }
+.lesson.now .time { color: var(--primary-light); font-weight: 600; }
+
+/* "Coming up": nadpis dňa a položky pod ním */
+.day-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); margin: 14px 0 4px; }
+.day-label:first-child { margin-top: 0; }
+.agenda-item { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
+.tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 8px; border-radius: 999px;
+       background: rgba(149, 153, 191, 0.15); color: var(--muted); white-space: nowrap; }
+.tag-test { background: rgba(255, 107, 107, 0.15); color: var(--overdue); }
+.tag-event { background: rgba(140, 149, 255, 0.15); color: var(--primary-light); }
+
+/* "Updates": farebný pásik vľavo podľa druhu upozornenia */
+.update { display: flex; flex-direction: column; padding: 8px 12px; margin-bottom: 8px; border-radius: 8px;
+          background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--muted); font-size: 0.9rem; }
+.update span { color: var(--muted); }
+.update-overdue { border-left-color: var(--overdue); }
+.update-overdue strong { color: var(--overdue); }
+.update-reminder { border-left-color: var(--primary-light); }
+.update-new { border-left-color: var(--g1); }
 
 .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
-.dot-sm { width: 7px; height: 7px; margin-right: 6px; vertical-align: 1px; }
 
-/* priemer známky: farebné číslo podľa známky */
+/* farby známok (použije ich neskôr stránka so známkami) */
 .avg { font-weight: 700; font-variant-numeric: tabular-nums; }
 .avg.g1 { color: var(--g1); } .avg.g2 { color: var(--g2); } .avg.g3 { color: var(--g3); }
 .avg.g4 { color: var(--g4); } .avg.g5 { color: var(--g5); }
 
-.form-check-input { background-color: transparent; border-color: var(--muted); }
-
-/* tablet: 2 x 2 sekcie */
+/* tablet: rozvrh a "Coming up" vedľa seba, "Updates" pod nimi na celú šírku */
 @media (min-width: 768px) and (max-width: 1199.98px) {
-  .dash-grid { grid-template-columns: 1fr 1fr; }
+  .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dash-section + .dash-section { border-top: 0; }
-  .dash-section:nth-child(even) { border-left: 1px solid var(--line); }
-  .dash-section:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .dash-section:nth-child(2) { border-left: 1px solid var(--line); }
+  .dash-section:nth-child(3) { grid-column: 1 / -1; border-top: 1px solid var(--line); }
 }
 
-/* veľké monitory: o niečo väčšie písmo, aby obsah lepšie vyplnil priestor */
 @media (min-width: 1600px) {
   html { font-size: 17px; }
-  .row-item { padding: 12px 0; }
 }
 
-/* PC (od 1200px): 4 sekcie vedľa seba v jednom riadku, stránka sa neposúva.
-   Panel je vysoký iba toľko, koľko treba; ak je obsahu veľa, posúva sa
-   iba obsah danej sekcie, nie celá stránka. */
+/* PC (od 1200px): 3 sekcie vedľa seba, stránka sa neposúva, posúva sa iba obsah sekcie */
 @media (min-width: 1200px) {
-  body { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  body:not(.scrollable) { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
   .topbar { flex: none; }
-  main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
-  .dash-grid { grid-template-columns: 1fr 1.35fr 1.1fr 0.85fr; flex: 1; min-height: 0; }  /* panel vyplní celú výšku */
-  .dash-section { padding: 24px 28px; }
+  body:not(.scrollable) main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+  .dash-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); flex: 1; min-height: 0; }
+  .dash-section { padding: 22px 26px; }
   .dash-section + .dash-section { border-top: 0; border-left: 1px solid var(--line); }
   .card-body-scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 }
@@ -123,7 +139,8 @@ main > * { position: relative; z-index: 1; }   /* obsah nad modrým pásom */
 
 @media (max-width: 767.98px) {
   main { padding-bottom: 80px !important; }  /* aby spodné menu neprekrylo obsah */
-  .greeting h1 { font-size: 1.6rem; }
+  .stats { width: 100%; }
+  .stat { flex: 1; min-width: 0; padding: 12px 14px; }
 }
 
 /* ===== prihlásenie a registrácia (veľká samostatná obrazovka bez hornej lišty) ===== */
@@ -145,3 +162,50 @@ main > * { position: relative; z-index: 1; }   /* obsah nad modrým pásom */
 .import-steps li { margin-bottom: 6px; }
 .import-steps strong { color: var(--text); }
 .import-note { color: var(--muted); font-size: 0.9rem; border-left: 3px solid var(--primary-light); padding-left: 10px; }
+
+/* ===== stránky s obsahom (úlohy, neskôr známky...) ===== */
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.page-head h1 { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.btn-primary { --bs-btn-bg: var(--primary); --bs-btn-border-color: var(--primary);
+               --bs-btn-hover-bg: #2433C4; --bs-btn-hover-border-color: #2433C4; font-weight: 600; }
+.form-control, .form-select { background-color: var(--bg); border-color: var(--line); color: var(--text); color-scheme: dark; }  /* color-scheme: tmavý kalendár pri výbere dátumu */
+.form-control:focus, .form-select:focus { background-color: var(--bg); color: var(--text); border-color: var(--primary-light);
+                                          box-shadow: 0 0 0 3px rgba(140, 149, 255, 0.2); }
+.invalid-feedback { color: var(--overdue); }
+
+.filters { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.filters .form-select { width: auto; min-width: 200px; }
+.filters label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+
+.task-group { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 20px; margin-bottom: 16px; }
+.task-group-head { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.task-group-head h2 { font-size: 1rem; font-weight: 600; margin: 0; }
+
+.task-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.task-row + .task-row { border-top: 1px solid var(--line); }
+.task-row form { margin: 0; }
+.check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--muted); background: none; color: #fff;
+         display: grid; place-items: center; padding: 0; font-size: 0.8rem; line-height: 1; flex: none; }
+.check:hover { border-color: var(--primary-light); }
+.task-row.done .check { background: var(--g1); border-color: var(--g1); }
+.task-main { flex: 1; min-width: 0; color: var(--text); }
+.task-main:hover .task-title { color: var(--primary-light); }
+.task-row.done .task-title { text-decoration: line-through; color: var(--muted); }
+.task-row.done .due, .task-row.done.overdue .due, .task-row.done.overdue .task-title { color: var(--muted); }  /* hotová úloha už nie je červená */
+.task-row, .agenda-item { transition: opacity 0.2s; }
+.task-row.done, .agenda-item.done { opacity: 0.6; }
+.task-row .due { color: var(--muted); font-size: 0.85rem; white-space: nowrap; min-width: 80px; text-align: right; }
+.task-row.overdue .due, .task-row.overdue .task-title { color: var(--overdue); }
+
+.empty { text-align: center; padding: 48px 16px; color: var(--muted); background: var(--surface);
+         border: 1px dashed var(--line); border-radius: 14px; }
+
+.form-page { max-width: 640px; }
+.card-form { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+
+.agenda-item form { margin: 0; }
+.agenda-item .check { width: 18px; height: 18px; border-radius: 5px; }
+.agenda-link { color: var(--text); }
+.agenda-link:hover { color: var(--primary-light); }
+.agenda-item.done .check { background: var(--g1); border-color: var(--g1) !important; color: #fff; font-size: 0.7rem; }
+.agenda-item.done .agenda-link { text-decoration: line-through; color: var(--muted); }
