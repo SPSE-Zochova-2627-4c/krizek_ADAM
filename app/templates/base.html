@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ADAM{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<!-- trieda "scrollable": bežná stránka sa posúva; dashboard ju prepíše, lebo na PC sa zmestí na jednu obrazovku -->
+<body class="{% block body_class %}scrollable{% endblock %}">
+
+  <!-- horná lišta (na mobile sa menu presúva dole) -->
+  <header class="topbar">
+    <div class="container-fluid px-3 px-md-4 px-xxl-5 d-flex align-items-center gap-4">
+      <a class="logo" href="{{ url_for('dashboard.index') }}">ADAM</a>
+
+      <nav class="main-nav d-none d-md-flex">
+        {% set active = request.endpoint %}
+        <a href="{{ url_for('dashboard.index') }}" class="{{ 'active' if active == 'dashboard.index' }}">Dashboard</a>
+        <!-- DOČASNÉ: odkazy doplníme, keď budú hotové stránky -->
+        <a href="#">Calendar</a>
+        <a href="{{ url_for('tasks.index') }}" class="{{ 'active' if active and active.startswith('tasks.') }}">Tasks</a>
+        <a href="#">Grades</a>
+        <a href="{{ url_for('subjects.timetable') }}" class="{{ 'active' if active and active.startswith('subjects.') }}">Timetable</a>
+      </nav>
+
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <!-- upozornenia ako rozbaľovacie menu pod zvončekom -->
+        <div class="dropdown">
+          <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+            🔔{% if notifications %}<span class="badge-dot"></span>{% endif %}
+          </button>
+          <div class="dropdown-menu dropdown-menu-end notif-menu">
+            {% for n in notifications %}
+              <div class="notif {{ 'overdue' if n.overdue }}">
+                <strong>{{ n.title }}</strong>
+                <span>{{ n.text }}</span>
+              </div>
+            {% else %}
+              <div class="notif text-muted">No notifications</div>
+            {% endfor %}
+          </div>
+        </div>
+        <!-- avatar s menu: meno používateľa a odhlásenie -->
+        <div class="dropdown">
+          <button class="avatar" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account">
+            {{ current_user.nick[0]|upper }}
+          </button>
+          <div class="dropdown-menu dropdown-menu-end user-menu">
+            <div class="px-3 py-2">
+              <strong class="d-block">{{ current_user.nick }}</strong>
+              <small class="muted">{{ current_user.email }}</small>
+              {% if current_user.class_name %}<small class="muted d-block">{{ current_user.class_name }}{% if current_user.school_name %} · {{ current_user.school_name }}{% endif %}</small>{% endif %}
+            </div>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{{ url_for('subjects.subjects') }}">Subjects</a>
+            <a class="dropdown-item" href="{{ url_for('subjects.school_class') }}">School and class</a>
+            <div class="dropdown-divider"></div>
+            <!-- odhlásenie je formulár (POST), nie odkaz - pozri url-zoznam.md -->
+            <form method="post" action="{{ url_for('auth.logout') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="dropdown-item">Log out</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-fluid px-3 px-md-4 px-xxl-5 py-4 py-md-5">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} py-2">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- spodné menu iba na mobile -->
+  <nav class="bottom-nav d-md-none">
+    <a href="{{ url_for('dashboard.index') }}" class="{{ 'active' if request.endpoint == 'dashboard.index' }}">Home</a>
+    <a href="#">Calendar</a>
+    <a href="{{ url_for('tasks.index') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('tasks.') }}">Tasks</a>
+    <a href="#">Grades</a>
+    <a href="{{ url_for('subjects.timetable') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('subjects.') }}">Timetable</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/tasks.js') }}"></script>
+</body>
+</html>

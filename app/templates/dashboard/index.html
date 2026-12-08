@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · ADAM{% endblock %}
+{% block body_class %}{% endblock %}
+
+{% block content %}
+{% set is_today = lessons_day == today %}
+
+<!-- horný pruh: čo ma čaká najbližšie + pár čísel -->
+<section class="next-strip">
+  {% set hero = current_lesson or next_lesson %}
+  {% if hero %}
+    <div class="hero-lesson" style="--subject: {{ hero.subject.color }}">
+      <span class="hero-label">
+        {% if current_lesson %}Now · until {{ current_lesson.end_time.strftime('%H:%M') }}
+        {% elif is_today %}Up next · in {{ minutes_to_next }} min
+        {% else %}{{ lessons_day.strftime('%A') }} starts with{% endif %}
+      </span>
+      <span class="hero-subject">{{ hero.subject.name }}</span>
+      <span class="hero-meta">
+        {{ hero.start_time.strftime('%H:%M') }}–{{ hero.end_time.strftime('%H:%M') }}
+        {% if hero.room %} · room {{ hero.room }}{% endif %}
+        {% if hero.teacher %} · {{ hero.teacher }}{% endif %}
+      </span>
+    </div>
+  {% else %}
+    <div class="hero-lesson">
+      <span class="hero-label">{{ today.strftime('%A %d %B') }}</span>
+      <span class="hero-subject">No more lessons today</span>
+    </div>
+  {% endif %}
+
+  <div class="stats">
+    <div class="stat {{ 'stat-overdue' if stats.overdue }}"><strong>{{ stats.overdue }}</strong><span>overdue</span></div>
+    <div class="stat"><strong>{{ stats.due_week }}</strong><span>due this week</span></div>
+    <div class="stat"><strong>{{ stats.events_week }}</strong><span>events this week</span></div>
+  </div>
+</section>
+
+<div class="dash-grid">
+
+  <!-- 1. rozvrh na dnes (cez víkend na pondelok) ako časová os -->
+  <section class="dash-section">
+    <header class="card-head">
+      <h2>{{ "Today" if is_today else lessons_day.strftime('%A') }}</h2>
+      <a href="{{ url_for('subjects.timetable') }}">Full week →</a>
+    </header>
+    <div class="card-body-scroll">
+      {% for lesson in lessons %}
+        {# hodina, ktorá už skončila, je stlmená; práve prebiehajúca je zvýraznená #}
+        <div class="lesson {{ 'past' if is_today and lesson.end_time <= now }} {{ 'now' if lesson == current_lesson }}">
+          <span class="time">{{ lesson.start_time.strftime('%H:%M') }}</span>
+          <span class="bar" style="background: {{ lesson.subject.color }}"></span>
+          <span class="flex-grow-1 text-truncate">{{ lesson.subject.name }}</span>
+          <span class="muted small">{{ lesson.room or "" }}</span>
+        </div>
+      {% else %}
+        <p class="muted mb-0">No lessons.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 2. úlohy a udalosti spolu, zoskupené podľa dňa -->
+  <section class="dash-section">
+    <header class="card-head">
+      <h2>Coming up</h2>
+      <a href="{{ url_for('tasks.index') }}">All tasks →</a>
+    </header>
+    <div class="card-body-scroll">
+      {% for label, items in agenda %}
+        <h3 class="day-label">{{ label }}</h3>
+        {% for item in items %}
+          <div class="agenda-item" {{ 'data-task' if item.task_id }}>
+            {% if item.task_id %}
+              <!-- úlohu sa dá odškrtnúť rovno z dashboardu -->
+              <form method="post" action="{{ url_for('tasks.toggle', task_id=item.task_id) }}" class="toggle-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ url_for('dashboard.index') }}">
+                <button type="submit" class="check" style="border-color: {{ item.color }}" aria-label="Mark as done"></button>
+              </form>
+            {% else %}
+              <span class="dot" style="background: {{ item.color or 'var(--muted)' }}"></span>
+            {% endif %}
+            <span class="flex-grow-1 min-w-0">
+              {% if item.task_id %}
+                <a class="d-block text-truncate agenda-link" href="{{ url_for('tasks.edit', task_id=item.task_id, next=url_for('dashboard.index')) }}">{{ item.title }}</a>
+              {% else %}
+                <span class="d-block text-truncate">{{ item.title }}</span>
+              {% endif %}
+              <small class="d-block muted">{{ item.detail }}</small>
+            </span>
+            {% if item.tag %}<span class="tag tag-{{ item.tag }}">{{ item.tag }}</span>{% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted mb-0">Nothing coming up. Enjoy it.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 3. upozornenia a novinky (rovnaké ako pod zvončekom, vypočíta ich services/reminders.py) -->
+  <section class="dash-section">
+    <header class="card-head">
+      <h2>Updates</h2>
+    </header>
+    <div class="card-body-scroll">
+      {% for n in notifications[:8] %}
+        <div class="update update-{{ n.kind }}">
+          <strong>{{ n.title }}</strong>
+          <span>{{ n.text }}</span>
+        </div>
+      {% else %}
+        <p class="muted mb-0">You're all caught up.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}

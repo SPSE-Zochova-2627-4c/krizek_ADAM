@@ -1,0 +1,404 @@
+% =====================================================================
+%  Maturitná práca – šablóna v LaTeXi podľa školskej šablóny SPŠE Zochova
+%  Preklad: pdfLaTeX + Biber  (pdflatex -> biber -> pdflatex -> pdflatex)
+%  Na Overleafe stačí zvoliť kompilátor pdfLaTeX, Biber spustí sám.
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------------------------------------------------------------------
+%  ÚDAJE O PRÁCI (podľa zadania 00zadanie/Zadanie_PCOZ.pdf) – prepíšu sa všade (titulná strana, prehlásenie…)
+% ---------------------------------------------------------------------
+\newcommand{\nazovprace}{Webová aplikácia -- študentský plánovač ADAM}
+\newcommand{\menokandidata}{Adam Krížek}
+\newcommand{\trieda}{IV.C}
+\newcommand{\veduciprace}{Kristián Kolčák}
+\newcommand{\skolskyrok}{2026/2027}
+
+% ---------------------------------------------------------------------
+%  Jazyk a písmo: slovenčina, Times (12 pt podľa šablóny)
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[slovak]{babel}
+\usepackage{newtxtext,newtxmath}   % písmo Times (náhrada za Times New Roman)
+\usepackage{indentfirst}
+
+% ---------------------------------------------------------------------
+%  Okraje: zľava 3,5 cm (kvôli viazaniu), hore, vpravo, dole 2,5 cm
+% ---------------------------------------------------------------------
+\usepackage[a4paper,left=3.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,footskip=1.25cm]{geometry}
+
+% ---------------------------------------------------------------------
+%  Riadkovanie 1,5; odsek začína odsadením (ako tabulátor vo Worde),
+%  text je zarovnaný podľa okrajov (to robí LaTeX sám)
+% ---------------------------------------------------------------------
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{6pt plus 2pt}
+
+% ---------------------------------------------------------------------
+%  Ďalšie balíky
+% ---------------------------------------------------------------------
+\usepackage{graphicx}                 % obrázky
+\graphicspath{{obrazky/}}
+\usepackage{array,tabularx,booktabs}  % tabuľky
+\usepackage{etoolbox}
+\usepackage{lastpage}                 % počet strán do „Rozsah“
+\usepackage[figure,table]{totalcount} % počet obrázkov a tabuliek do „Rozsah“
+\usepackage{pdfpages}                 % ak by si chcel vložiť naskenované zadanie
+
+% ---------------------------------------------------------------------
+%  Nadpisy: max. 3 úrovne – 1 Text (16 pt), 1.1 Text (14 pt), 1.1.1 Text (12 pt)
+% ---------------------------------------------------------------------
+\usepackage{titlesec}
+\setcounter{secnumdepth}{2}   % čísluje kapitolu, podkapitolu aj oddiel
+\setcounter{tocdepth}{2}      % všetky 3 úrovne v obsahu
+
+\titleformat{\chapter}[hang]{\bfseries\fontsize{16}{19}\selectfont}{\thechapter}{1em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\bfseries\fontsize{14}{17}\selectfont}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{12pt}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{12pt}
+
+% Kapitola začína na novej strane. Výnimka: hneď za nadpisom
+% „TEORETICKÁ ČASŤ“ / „PRAKTICKÁ ČASŤ“ ostane na tej istej strane.
+\newif\ifbezzlomu
+\makeatletter
+\patchcmd{\chapter}{\if@openright\cleardoublepage\else\clearpage\fi}
+  {\ifbezzlomu\global\bezzlomufalse\else\clearpage\fi}{}{}
+\makeatother
+
+% Nadpis časti práce (TEORETICKÁ ČASŤ, PRAKTICKÁ ČASŤ) – nie je v obsahu
+\newcommand{\castprace}[1]{%
+  \clearpage
+  \noindent{\bfseries\fontsize{16}{19}\selectfont #1\par}
+  \vspace{12pt}
+  \global\bezzlomutrue
+}
+
+% Nečíslovaná kapitola, ktorá sa zobrazí v obsahu (Úvod, Záver…)
+\newcommand{\necislovanakapitola}[1]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}%
+}
+
+% Nadpis strany pred obsahom (Čestné prehlásenie, Poďakovanie) – 18 pt, nie je v obsahu
+\newcommand{\uvodnastrana}[1]{%
+  \clearpage
+  \vspace*{0.35\textheight}
+  \noindent{\bfseries\fontsize{18}{22}\selectfont #1\par}
+  \vspace{24pt}
+}
+
+% Názvy zoznamov veľkými písmenami ako v šablóne
+\addto\captionsslovak{%
+  \renewcommand{\contentsname}{OBSAH}%
+  \renewcommand{\listfigurename}{ZOZNAM OBRÁZKOV}%
+  \renewcommand{\listtablename}{ZOZNAM TABULIEK}%
+  \renewcommand{\bibname}{ZOZNAM BIBLIOGRAFICKÝCH ODKAZOV}%
+  \renewcommand{\figurename}{Obrázok}%
+  \renewcommand{\tablename}{Tab.}%
+}
+
+% ---------------------------------------------------------------------
+%  Popisy obrázkov a tabuliek: „Obrázok 1 – Popis“, „Tab. 1 – Popis“,
+%  12 pt, čierne, bez kurzívy; číslovanie priebežne cez celú prácu
+% ---------------------------------------------------------------------
+\usepackage{caption}
+\captionsetup{font=normalsize,labelfont=normalfont,textfont=normalfont,labelsep=endash,singlelinecheck=true}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+
+% ---------------------------------------------------------------------
+%  Obsah a zoznamy: bodky ku číslu strany, v zoznamoch „Obrázok 1 – …“
+% ---------------------------------------------------------------------
+\usepackage[titles]{tocloft}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigpresnum}{\figurename~}
+\renewcommand{\cftfigaftersnum}{~–}
+\setlength{\cftfignumwidth}{6.5em}
+\setlength{\cftfigindent}{0pt}
+\renewcommand{\cfttabpresnum}{\tablename~}
+\renewcommand{\cfttabaftersnum}{~–}
+\setlength{\cfttabnumwidth}{4.5em}
+\setlength{\cfttabindent}{0pt}
+
+% ---------------------------------------------------------------------
+%  Číslo strany vpravo dole (číslovanie začína až Úvodom)
+% ---------------------------------------------------------------------
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+
+% ---------------------------------------------------------------------
+%  Citovanie podľa STN ISO 690, číselné odkazy [1] v poradí citovania
+%  Zdroje píš do súboru zdroje.bib, v texte cituj \cite{kluc}
+% ---------------------------------------------------------------------
+\usepackage{csquotes}                % úvodzovky, potrebuje ich biblatex
+\usepackage[backend=biber,style=iso-numeric,sorting=none]{biblatex}
+\addbibresource{zdroje.bib}
+
+% Počet príloh do „Rozsah“ – pri každej prílohe pridaj \stepcounter{prilohy} (pozri PRÍLOHY)
+\newcounter{prilohy}
+
+% Klikateľný obsah a odkazy v elektronickej verzii (bez farebných rámčekov)
+\usepackage[hidelinks]{hyperref}
+
+% =====================================================================
+\begin{document}
+\pagenumbering{gobble}   % úvodné strany sa nečíslujú
+
+% ---------------------------------------------------------------------
+%  1. TITULNÁ STRANA (obal)
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  {\bfseries\fontsize{15}{18}\selectfont STREDNÁ PRIEMYSELNÁ ŠKOLA ELEKTROTECHNICKÁ\\ ZOCHOVA 9, BRATISLAVA\par}
+  \vspace{2.5cm}
+  \includegraphics[width=4cm]{obrazky/logo.png}\par
+  \vfill
+  {\bfseries\fontsize{16}{19}\selectfont \nazovprace\par}
+  \vspace{4pt}
+  projekt z praktickej časti odbornej zložky maturitnej skúšky\par
+  \vfill
+  \vspace{2cm}
+  \begin{tabular}{@{}p{0.6\textwidth}l@{}}
+    \textbf{Meno kandidáta:} \menokandidata & \textbf{Trieda:} \trieda \\[6pt]
+    \textbf{Vedúci práce:} \veduciprace     & \textbf{Šk. rok:} \skolskyrok \\
+  \end{tabular}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+%  2. VNÚTORNÁ TITULNÁ STRANA
+% ---------------------------------------------------------------------
+\clearpage
+\begin{center}
+  {\bfseries\fontsize{15}{18}\selectfont STREDNÁ PRIEMYSELNÁ ŠKOLA ELEKTROTECHNICKÁ\\ ZOCHOVA 9, BRATISLAVA\par}
+  \vspace{5cm}
+  {\bfseries\fontsize{16}{19}\selectfont \nazovprace\par}
+\end{center}
+\vfill
+\noindent
+\begin{tabular}{@{}p{0.6\textwidth}l@{}}
+  \textbf{Meno kandidáta:} \menokandidata & \textbf{Trieda:} \trieda \\[6pt]
+  \textbf{Vedúci práce:} \veduciprace     & \\[6pt]
+\end{tabular}
+\par\noindent
+\textbf{Rozsah:} \pageref*{LastPage}~strán, \totalfigures~obrázkov, \totaltables~tabuliek, \arabic{prilohy}~príloh
+\par\vspace{30pt}\noindent
+\begin{tabular}{@{}p{0.6\textwidth}l@{}}
+  \textbf{Odovzdané:} & \textbf{Podpis vedúceho práce:} \\
+\end{tabular}
+\vspace{3cm}
+
+% ---------------------------------------------------------------------
+%  3. ZADANIE – prázdna strana, sem sa pri viazaní vloží originál zadania
+%     (ak by si chcel vložiť sken: \includepdf{zadanie.pdf} namiesto prázdnej strany)
+% ---------------------------------------------------------------------
+\clearpage
+\null
+
+% ---------------------------------------------------------------------
+%  4. ČESTNÉ PREHLÁSENIE (povinné znenie)
+% ---------------------------------------------------------------------
+\uvodnastrana{Čestné prehlásenie}
+Čestne prehlasujem, že problematiku týkajúcu sa náplne zadaného projektu v~rámci
+praktickej časti odbornej zložky maturitnej skúšky formou obhajoby som spracoval sám
+za pomoci uvedenej použitej literatúry. Inú, ako uvedenú literatúru som nepoužil.
+
+\vspace{2cm}
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}l@{}}
+  V Bratislave dňa: & \menokandidata \\
+\end{tabular*}
+
+% ---------------------------------------------------------------------
+%  5. POĎAKOVANIE (nepovinné)
+% ---------------------------------------------------------------------
+\uvodnastrana{Poďakovanie}
+% sem napíš poďakovanie
+
+
+% ---------------------------------------------------------------------
+%  6. OBSAH A ZOZNAMY
+% ---------------------------------------------------------------------
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{ZOZNAM SKRATIEK}
+% Značky fyzikálnych veličín (ak nejaké používaš), napr.:  S & Plocha & m\textsuperscript{2} \\
+\noindent
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+  \textbf{Značka} & \textbf{Veličina} & \textbf{Jednotka} \\
+  \midrule
+  & & \\
+\end{tabularx}
+
+\vspace{12pt}
+% Skratky, napr.:  MP & Maturitná práca \\
+\noindent
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+  \textbf{Skratka} & \textbf{Popis} \\
+  \midrule
+  WSGI  & web server gateway interface \\
+  & \\
+\end{tabularx}
+
+\chapter*{Zoznam príloh}
+% Príloha č. 1: Názov prílohy č. 1\par
+% Príloha č. 2: Názov prílohy č. 2\par
+
+\section*{Elektronické prílohy}
+% Elektronická príloha č. 1: Názov súboru, odkazu alebo iného média\par
+
+
+% =====================================================================
+%  JADRO PRÁCE – odtiaľto sa strany číslujú (od 1)
+% =====================================================================
+\clearpage
+\pagenumbering{arabic}
+
+\necislovanakapitola{Úvod}
+
+
+% ---------------------------------------------------------------------
+\castprace{TEORETICKÁ ČASŤ}
+\chapter{Problematika}
+\chapter{Použité technológie}
+\section{Back-end}
+    Back-end prepája používateľské prostredie s logikou programu, je to vlastne celý mozog stránky. Kód back-endu beží na serveri, prehliadač iba posiela požiadavky (requesty) a server mu späť pošle celú hotovú stránku.
+\subsection{Python}
+    Python je objektovo orientovaný, interpretovaný a dynamicky typovaný programovací jazyk. Je modulárny, takže umožňuje organizovať kód do modulov~\cite{pythontutorial}.
+    Python vytvoril koncom osemdesiatych rokov dvadsiateho storočia programátor Guido van Rossum, ktorý sa inšpiroval programovacím jazykom ABC~\cite{pythonfaq,pythonhistoria}.
+
+    Vybrali sme si Python pre jeho flexibilitu a veľké množstvo knižníc. Knižnice ako Flask a Jinja nám umožňujú použiť Python na back-end webovej aplikácie~\cite{flask}.
+
+\subsection{Flask}
+    Flask je odľahčený webový aplikačný framework pre Python, ktorý je založený na rozhraní WSGI (Web Server Gateway Interface)~\cite{flask,pep3333}.
+    Tvorí ústrednú vrstvu medzi webovým serverom, logikou aplikácie a zobrazovaním šablón.
+    Pomocou Flasku vieme vytvoriť jednoduchú aplikáciu bez zložitých závislostí, aké majú iné frameworky. Zároveň je škálovateľný, takže podporuje aj komplexnejšie aplikácie~\cite{flask}.
+
+\subsection{Jinja}
+    Jinja je systém šablón pre Python od tvorcov Flasku. Pomocou Jinje vieme v šablónach stránky použiť logiku, teda premenné, podmienky, cykly alebo aj dedenie šablón~\cite{jinja}.
+\section{Databáza}
+    Databáza ukladá údaje, ktoré by sa inak po vypnutí aplikácie stratili. Bez nej by sme takisto nevedeli ukladať zmeny ani údaje z externých zdrojov, ako je napríklad kalendár z EduPage. Štruktúru databázy aplikácie ADAM znázorňuje Obrázok~\ref{obr:er}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ER-diagram.png}
+  \caption{ER diagram databázy aplikácie ADAM}
+  \label{obr:er}
+\end{figure}
+\subsection{SQLite}
+    SQLite je relačná databáza uložená v jednom súbore. Vytvoril ju D. Richard Hipp v roku 2000 a je voľne dostupná~\cite{sqlitecrew,sqliteabout}. Používame ju pre jej jednoduchosť, ktorá je pre tento typ webovej aplikácie dostačujúca~\cite{sqlitewhen}.
+\subsection{Flask-SQLAlchemy}
+    Flask-SQLAlchemy je rozšírenie, ktoré prepája knižnicu SQLAlchemy s Flaskom~\cite{flasksqlalchemy}. Namiesto ručne písaného SQL kódu pracujeme priamo v Pythone: tabuľky sú triedy a riadky sú objekty~\cite{sqlalchemy}.
+\section{Prihlasovanie a bezpečnosť}
+    Pri ukladaní údajov treba dbať na bezpečnosť, napríklad na hashovanie hesiel~\cite{owasppassword} alebo na blokovanie stránok pre neprihlásených používateľov.
+\subsection{Flask-Login}
+    Flask-Login spravuje reláciu používateľa, teda prihlásenie, odhlásenie a blokovanie stránok pre neprihlásených~\cite{flasklogin}. Pomocou neho vieme zabrániť neoprávneným prístupom.
+\subsection{Flask-WTF}
+    Flask-WTF je rozšírenie, ktoré prepája knižnicu WTForms s Flaskom~\cite{flaskwtf}. Formuláre fungujú ako triedy a ich polia majú validátory, ktorých kontrola prebieha na serveri~\cite{wtforms}.
+\section{Front-end}
+    Front-end tvorí celé používateľské prostredie, teda funkčnosť, vzhľad aj prispôsobenie stránky rôznym zariadeniam.
+\subsection{HTML5}
+    HTML (HyperText Markup Language) je značkovací jazyk, ktorý určuje štruktúru stránky~\cite{whatwg}. Spolu s CSS oddeľuje obsah od vzhľadu. Je to základ našej stránky, bez ktorého by sme ju nevedeli zostaviť.
+\subsection{CSS3}
+    CSS (Cascading Style Sheets) je štýlovací jazyk, ktorý určuje vzhľad stránky~\cite{mdncss}. Pomocou CSS vieme našu stránku zlepšiť po vizuálnej stránke.
+\subsection{JavaScript}
+    JavaScript je jazyk, ktorý beží v prehliadači~\cite{mdnjs}. Vytvoril ho v roku 1995 Brendan Eich vo firme Netscape, ktorá vyvíjala rovnomenný prehliadač~\cite{speakingjs}. V projekte ho používame málo, pretože stránky skladá Flask na serveri. Slúži iba na rozbaľovacie menu a kalendár.
+\subsection{Bootstrap 5}
+    Bootstrap je CSS framework, ktorý vznikol v roku 2011 v spoločnosti Twitter~\cite{bootstrapabout}. Ponúka mriežku, body zlomu pre mobilné zariadenia a vopred pripravené komponenty, ako sú navigačná lišta, karty a rozbaľovacie menu~\cite{bootstrap}. V aplikácii ADAM ho používame na rozloženie dashboardu a na navigáciu.
+\subsection{FullCalendar}
+    FullCalendar je JavaScriptová knižnica na mesačný, týždenný a denný pohľad kalendára~\cite{fullcalendar}. Udalosti dostáva vo formáte JSON z Flasku. Jej použitie je zatiaľ iba plánované.
+\section{Import z EduPage}
+    Importom kalendára z EduPage preskakujeme zdĺhavý krok ručného zadávania rozvrhu. Ak sa rozvrh v EduPage zmení, stačí import zopakovať a údaje sa aktualizujú.
+\subsection{Formát iCalendar}
+    iCalendar je štandard na výmenu kalendárových údajov vo forme textového súboru s príponou .ics. Každá udalosť je záznam VEVENT s položkami DTSTART, DTEND, SUMMARY, LOCATION a UID~\cite{rfc5545}. Adresa začínajúca na webcal:// je iba odkaz na odber takéhoto kalendára. EduPage tento formát ponúka ako základnú funkciu. Odkaz obsahuje tajný kľúč, preto ho ukladáme ako citlivý údaj.
+\subsection{Knižnica icalendar a requests}
+    Knižnica requests stiahne súbor z odkazu~\cite{requests}. Knižnica icalendar ho potom rozparsuje na objekty v Pythone~\cite{icalendarlib}, z ktorých vzniknú predmety a hodiny.
+\section{Nástroje}
+    Nástroje nám pomáhajú s funkčnosťou a spoľahlivosťou kódu alebo s jeho ladením (debugovaním).
+\subsection{Visual Studio Code}
+    Visual Studio Code (VS Code) je editor zdrojového kódu, ktorý vytvorila spoločnosť Microsoft v roku 2015~\cite{vscodeannounce}. Podporuje veľa rozšírení, ktoré z neho vedia urobiť plnohodnotné IDE, a to nielen pre Python, ale aj pre ostatné programovacie jazyky. Obsahuje aj integrovaný terminál a podporu Gitu~\cite{vscode}.
+\subsection{Git a GitHub}
+    Git je distribuovaný systém na správu verzií projektov, ktorý uchováva históriu úprav vo forme commitov~\cite{progit}. GitHub je cloudové úložisko repozitárov. V projekte máme každú úlohu zadanú ako issue a úlohy sledujeme na nástenke v štýle kanban~\cite{githubprojects}.
+\subsection{Virtuálne prostredie}
+    Nástroj venv vytvorí samostatné prostredie s vlastnými knižnicami pre projekt~\cite{venv}. Slúži hlavne na to, aby program fungoval všade rovnako a nevznikali konflikty verzií knižníc.
+\subsection{dbdiagram.io}
+    dbdiagram.io je online nástroj na vytvorenie entitno-relačného diagramu~\cite{dbml}. Pomocou neho sme si mohli ľahko vytvoriť a vizualizovať diagram našej databázy (Obrázok~\ref{obr:er}).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ---------------------------------------------------------------------
+\castprace{PRAKTICKÁ ČASŤ}
+\chapter{Názov kapitoly}
+
+
+% ---------------------------------------------------------------------
+\necislovanakapitola{Záver}
+
+
+% ---------------------------------------------------------------------
+%  ZOZNAM BIBLIOGRAFICKÝCH ODKAZOV (STN ISO 690)
+%  Zobrazí sa, keď v texte citneš aspoň jeden zdroj zo zdroje.bib
+% ---------------------------------------------------------------------
+\printbibliography[heading=bibintoc]
+
+
+% ---------------------------------------------------------------------
+%  PRÍLOHY
+% ---------------------------------------------------------------------
+\necislovanakapitola{PRÍLOHY}
+% Pri každej prílohe zvýš počítadlo, aby sedel „Rozsah“ na 2. strane:
+% \stepcounter{prilohy}
+
+
+% =====================================================================
+%  PRÍKLADY (skopíruj si, keď budeš potrebovať)
+% =====================================================================
+% Podkapitola a oddiel:
+%   \section{Názov podkapitoly}        -> 1.1 Názov
+%   \subsection{Názov oddielu}         -> 1.1.1 Názov
+%
+% Obrázok (súbor daj do priečinka obrazky/):
+%   \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{nazov-suboru}
+%     \caption{Popis obrázka}
+%     \label{obr:nazov}
+%   \end{figure}
+%   Odkaz v texte: \ref{obr:nazov}
+%
+% Tabuľka (popis je pod tabuľkou, ako v šablóne):
+%   \begin{table}[htbp]
+%     \centering
+%     \begin{tabular}{lrr}
+%       \toprule
+%       Veličina & Hodnota 1 & Hodnota 2 \\
+%       \midrule
+%       I [A] & 1,00 & 2,00 \\
+%       \bottomrule
+%     \end{tabular}
+%     \caption{Popis tabuľky}
+%     \label{tab:nazov}
+%   \end{table}
+%
+% Citácia zdroja zo zdroje.bib:  ... vety \cite{flask}.   -> [1]
+
+\end{document}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Tasks · ADAM{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Tasks</h1>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('tasks.add', subject=subject_id) }}">+ Add task</a>
+</div>
+
+<!-- filtre: predmet a zobrazenie hotových úloh (formulár s GET, aby sa dal výber uložiť ako odkaz) -->
+<form class="filters" method="get">
+  <select name="subject" class="form-select form-select-sm" onchange="this.form.submit()">
+    <option value="">All subjects</option>
+    {% for s in subjects %}
+      <option value="{{ s.id }}" {{ 'selected' if s.id == subject_id }}>{{ s.name }}</option>
+    {% endfor %}
+  </select>
+  <label class="form-check-label">
+    <input type="checkbox" class="form-check-input" name="done" value="1" {{ 'checked' if show_done }} onchange="this.form.submit()">
+    Show done
+  </label>
+  <noscript><button class="btn btn-sm btn-outline-light">Filter</button></noscript>
+</form>
+
+{% for subject, tasks in groups.items() %}
+  <section class="task-group">
+    <header class="task-group-head">
+      <span class="dot" style="background: {{ subject.color }}"></span>
+      <h2>{{ subject.name }}</h2>
+      <span class="muted small">{{ tasks|length }}</span>
+      <a class="ms-auto small" href="{{ url_for('tasks.add', subject=subject.id) }}">+ Add</a>
+    </header>
+
+    {% for task in tasks %}
+      {% set days_left = (task.due_date - today).days %}
+      <div data-task class="task-row {{ 'done' if task.done }} {{ 'overdue' if days_left < 0 and not task.done }}">
+        <!-- odškrtnutie: malý formulár s POST (zmena údajov nikdy cez obyčajný odkaz) -->
+        <form method="post" action="{{ url_for('tasks.toggle', task_id=task.id) }}" class="toggle-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ request.full_path }}">
+          <button type="submit" class="check" aria-label="{{ 'Mark as not done' if task.done else 'Mark as done' }}">
+            {% if task.done %}✓{% endif %}
+          </button>
+        </form>
+
+        <a class="task-main" href="{{ url_for('tasks.edit', task_id=task.id, next=request.full_path) }}">
+          <span class="task-title">{{ task.title }}</span>
+          {% if task.description %}<small class="muted d-block text-truncate">{{ task.description }}</small>{% endif %}
+        </a>
+
+        {% if task.type != "homework" %}<span class="tag tag-{{ task.type }}">{{ task.type }}</span>{% endif %}
+        {% if task.edupage_uid %}<span class="tag" title="Imported from EduPage">EduPage</span>{% endif %}
+
+        <span class="due">
+          {% if task.done %}{{ task.due_date.strftime('%d %b') }}
+          {% elif days_left < 0 %}{{ -days_left }} day{{ 's' if days_left < -1 }} late
+          {% elif days_left == 0 %}Today
+          {% elif days_left == 1 %}Tomorrow
+          {% elif days_left < 7 %}{{ task.due_date.strftime('%A') }}
+          {% else %}{{ task.due_date.strftime('%d %b') }}{% endif %}
+        </span>
+      </div>
+    {% endfor %}
+  </section>
+{% else %}
+  <div class="empty">
+    <p class="mb-2">{{ "No tasks here." if subject_id or show_done else "No open tasks. Nice!" }}</p>
+    <a href="{{ url_for('tasks.add', subject=subject_id) }}">Add a task</a>
+  </div>
+{% endfor %}
+{% endblock %}

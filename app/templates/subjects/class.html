@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Class · ADAM{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="page-head"><h1>School and class</h1></div>
+  <form method="post" novalidate class="card-form">
+    {{ form.hidden_tag() }}
+    {% for f in [form.school_name, form.school_year, form.class_name] %}
+      <div class="mb-3">
+        {{ f.label(class="form-label") }}
+        {{ f(class="form-control" + (" is-invalid" if f.errors else "")) }}
+        {% for e in f.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+</div>
+{% endblock %}
